@@ -5,7 +5,7 @@
 ## 1. ZIP을 풀고 위젯 열기
 
 - **ZIP을 직접 받았어요.** 받은 파일을 PC에 저장하고 파일 탐색기에서 찾으세요. 보통 왼쪽의 **다운로드** 폴더에 있습니다. GitHub 계정 없이 이 파일로 시작할 수 있습니다.
-- **GitHub 저장소에 접근할 수 있어요.** [v1.0.0 릴리즈 초안](https://github.com/MaoEmong/StockWidget/releases/tag/untagged-3ee6422ac91c5a7a034f)의 **Assets**에서 `StockWidget-1.0.0-win-x64.zip`을 받으세요. 초안이 열리지 않으면 ZIP과 PDF를 보낸 사람에게 직접 받으세요.
+- **설치 파일을 내려받을래요.** [Windows 설치 ZIP 받기](https://github.com/MaoEmong/StockWidget/releases/download/v1.0.0/StockWidget-1.0.0-win-x64.zip)를 누르세요. [한국어 안내 PDF 받기](https://github.com/MaoEmong/StockWidget/releases/download/v1.0.0/StockWidget-1.0.0-quick-start-guide-ko.pdf)와 [v1.0.0 릴리즈](https://github.com/MaoEmong/StockWidget/releases/tag/v1.0.0)도 로그인 없이 열 수 있습니다.
 
 ### ① ZIP 찾기 · ② 압축 풀기
 

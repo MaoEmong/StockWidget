@@ -2,6 +2,8 @@
 
 **[처음 사용하시나요? 설치·토스 연결 설명서](docs/quick-start.md)**
 
+**[Windows 설치 ZIP 받기](https://github.com/MaoEmong/StockWidget/releases/download/v1.0.0/StockWidget-1.0.0-win-x64.zip)** · [한국어 안내 PDF 받기](https://github.com/MaoEmong/StockWidget/releases/download/v1.0.0/StockWidget-1.0.0-quick-start-guide-ko.pdf) · [v1.0.0 릴리즈](https://github.com/MaoEmong/StockWidget/releases/tag/v1.0.0)
+
 받은 ZIP을 여는 방법부터 토스 키를 입력하는 화면까지 순서대로 안내합니다.
 
 StockWidget은 다른 작업을 하면서도 관심종목의 시세를 볼 수 있도록 만든 **Windows 11 x64용 주식 위젯**입니다. C#과 WPF(.NET 10)로 구현했습니다. 실행하면 API 키 없이 예시 시세를 볼 수 있고, 토스증권 Open API를 연결하면 국내·미국 실시간 시세를 볼 수 있습니다.
