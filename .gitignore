@@ -1,0 +1,28 @@
+# Local workspace tools
+/.codex/
+/.pixel-office/
+/.agents/
+/.aws/
+/.vs/
+
+# Generated builds, archives, and test runs
+[Bb]in/
+[Oo]bj/
+/dist/
+/artifacts/
+/TestResults/
+/test-user-data/
+/test-search-data/
+*.user
+*.suo
+*.zip
+*.log
+*.nettrace
+
+# Local settings and credentials
+.env
+.env.*
+settings.json
+credentials.dat
+stock-catalog-*.json
+**/chart-webview/

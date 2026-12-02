@@ -1,0 +1,146 @@
+<Window x:Class="StockWidget.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="주식 위젯" Width="324" Height="420" MinWidth="300" MinHeight="150" WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResizeWithGrip" Background="Transparent" Foreground="#F5F8FF" FontFamily="Malgun Gothic">
+ <Window.Resources>
+  <Style TargetType="TextBlock">
+   <Setter Property="Effect">
+    <Setter.Value><DropShadowEffect Color="Black" ShadowDepth="0" BlurRadius="3" Opacity="1"/></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="BarResizeHandle" TargetType="Thumb">
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Thumb">
+      <Grid Background="Transparent">
+       <Border x:Name="Grip" Background="{StaticResource OutlineBrush}" Opacity="0.65" CornerRadius="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="26" Height="2"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="Tag" Value="Left"><Setter TargetName="Grip" Property="Width" Value="2"/><Setter TargetName="Grip" Property="Height" Value="24"/></Trigger>
+       <Trigger Property="Tag" Value="Right"><Setter TargetName="Grip" Property="Width" Value="2"/><Setter TargetName="Grip" Property="Height" Value="24"/></Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Opacity" Value="1"/></Trigger>
+       <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Opacity" Value="1"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="QuoteDirection" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="Foreground" Value="#F5F8FF"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding PriceDirection}" Value="Up"><Setter Property="Foreground" Value="#FF777C"/></DataTrigger>
+    <DataTrigger Binding="{Binding PriceDirection}" Value="Down"><Setter Property="Foreground" Value="#83B5FF"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="AverageReturnDirection" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="Foreground" Value="#F5F8FF"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding AverageReturnDirection}" Value="Up"><Setter Property="Foreground" Value="#FF777C"/></DataTrigger>
+    <DataTrigger Binding="{Binding AverageReturnDirection}" Value="Down"><Setter Property="Foreground" Value="#83B5FF"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <DataTemplate x:Key="QuoteCard">
+   <Border Width="252" Height="124" Margin="0,0,5,2" Padding="8,3" CornerRadius="5"
+           BorderBrush="{StaticResource OutlineBrush}" BorderThickness="1" Background="Transparent">
+    <StackPanel>
+     <DockPanel>
+      <Button DockPanel.Dock="Right" Content="차트" Padding="5,0" Margin="7,0,0,0" FontSize="10" Click="OpenChart"
+              AutomationProperties.AutomationId="OpenChart" AutomationProperties.Name="{Binding NameText, StringFormat='{}{0} 차트 열기'}"/>
+      <TextBlock DockPanel.Dock="Right" Text="{Binding CodeText}" Foreground="#DEE8F5" FontSize="10" Margin="6,2,0,0"/>
+      <TextBlock Text="{Binding NameText}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" ToolTip="{Binding NameText}"/>
+     </DockPanel>
+     <TextBlock FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis" ToolTip="{Binding PriceDetails}" AutomationProperties.AutomationId="QuotePrice">
+      <Run Text="{Binding PriceText, Mode=OneWay}"/><Run Text="{Binding PriceNative, Mode=OneWay}" FontSize="11" FontWeight="Normal" Foreground="#D0DBEA"/>
+     </TextBlock>
+     <Grid Margin="0,1,0,2">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,8,0" Background="Transparent" ToolTip="{Binding RankingDetails}">
+       <TextBlock Text="{Binding RankingLabel}" FontSize="10" Foreground="#D0DBEA"/>
+       <TextBlock Text="{Binding ChangeText}" Style="{StaticResource QuoteDirection}" FontSize="13" FontWeight="SemiBold"
+                  AutomationProperties.AutomationId="PriorReturn" AutomationProperties.Name="{Binding ChangeText, StringFormat='전일 대비 {0}'}"
+                  AutomationProperties.HelpText="{Binding RankingDetails}"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1">
+       <TextBlock Text="내 평단 대비" FontSize="10" Foreground="#D0DBEA"/>
+       <TextBlock Text="{Binding AverageReturnText}" Style="{StaticResource AverageReturnDirection}" FontSize="13" FontWeight="SemiBold"
+                  AutomationProperties.AutomationId="AverageReturn" AutomationProperties.Name="{Binding AverageReturnText, StringFormat='내 평단 대비 {0}'}"/>
+      </StackPanel>
+     </Grid>
+     <Grid ToolTip="{Binding BookText}">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,6,0">
+       <TextBlock Text="{Binding BidText}" Foreground="#E2EBFA" FontSize="11" TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="QuoteBid"/>
+       <TextBlock Text="{Binding BidNative}" Foreground="#D0DBEA" FontSize="9"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1">
+       <TextBlock Text="{Binding AskText}" Foreground="#E2EBFA" FontSize="11" TextTrimming="CharacterEllipsis" AutomationProperties.AutomationId="QuoteAsk"/>
+       <TextBlock Text="{Binding AskNative}" Foreground="#D0DBEA" FontSize="9"/>
+      </StackPanel>
+     </Grid>
+     <TextBlock Text="{Binding TimeText}" Foreground="#D0DBEA" FontSize="10" TextTrimming="CharacterEllipsis" ToolTip="{Binding PriceDetails}" AutomationProperties.AutomationId="QuoteTime"/>
+    </StackPanel>
+   </Border>
+  </DataTemplate>
+ </Window.Resources>
+ <Grid>
+ <Border x:Name="WidgetFrame" BorderBrush="{StaticResource OutlineBrush}" BorderThickness="2" CornerRadius="10" Padding="14">
+  <Border.Background><SolidColorBrush x:Name="WidgetBackground" Color="#78000000"/></Border.Background>
+  <DockPanel>
+   <Grid x:Name="WidgetHeader" DockPanel.Dock="Top" Margin="0,0,0,8"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <DockPanel x:Name="WidgetTitle" VerticalAlignment="Center" Margin="0,0,8,0">
+     <Border Style="{StaticResource DragTitleFrame}" MouseLeftButtonDown="DragHeader" ToolTip="끌어서 창 이동">
+      <TextBlock AutomationProperties.AutomationId="DragTitleText" Text="관심종목" FontSize="19" FontWeight="Bold" Foreground="White"/>
+     </Border>
+     <Ellipse x:Name="ConnectionDot" Width="8" Height="8" VerticalAlignment="Center" Margin="9,0,6,0"><Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Fill" Value="#F0C974"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=Status}" Value="연결됨"><Setter Property="Fill" Value="#43E78D"/></DataTrigger></Style.Triggers></Style></Ellipse.Style></Ellipse>
+     <TextBlock x:Name="Status" Text="예시 시세 준비 중" Foreground="#B8CEE8" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+    </DockPanel>
+    <Button x:Name="MenuButton" Grid.Column="1" AutomationProperties.Name="위젯 메뉴" ToolTip="위젯 메뉴" Width="36" Height="32" Padding="0" Margin="0" VerticalAlignment="Top" Click="OpenWidgetMenu">
+     <Path Data="M 0 0 L 16 0 M 0 5 L 16 5 M 0 10 L 16 10" Stroke="{StaticResource PrimaryText}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+     <Button.ContextMenu>
+      <ContextMenu Placement="Custom" Closed="WidgetMenuClosed">
+       <MenuItem x:Name="Pin" Header="항상 위" IsCheckable="True" Click="PinChanged"/>
+       <MenuItem Header="작은 창 / 가로 모드" Click="ToggleMode"/>
+       <MenuItem Header="설정" Click="ToggleSettings"/>
+       <Separator/>
+       <MenuItem Header="닫기" Click="CloseWindow"/>
+      </ContextMenu>
+     </Button.ContextMenu>
+    </Button>
+   </Grid>
+   <TextBlock x:Name="Footer" DockPanel.Dock="Bottom" Text="설정에서 관심종목을 추가하세요." Foreground="#A8BED9" FontSize="11" Margin="2,8,0,0"/>
+   <StackPanel x:Name="TickerStatus" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,12,0" Visibility="Collapsed" ToolTip="{Binding Text, ElementName=Status}">
+    <Ellipse Width="9" Height="9" Fill="{Binding Fill, ElementName=ConnectionDot}" HorizontalAlignment="Left"/>
+    <TextBlock Foreground="#B8CEE8" FontSize="11" Width="104" TextTrimming="CharacterEllipsis" Margin="0,5,0,0">
+     <TextBlock.Style>
+      <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+       <Setter Property="Text" Value="{Binding Text, ElementName=Status}"/>
+       <Style.Triggers>
+        <DataTrigger Binding="{Binding Text, ElementName=Status}" Value="예시 시세 · 실제 가격이 아닙니다">
+         <Setter Property="Text" Value="예시 시세"/>
+        </DataTrigger>
+       </Style.Triggers>
+      </Style>
+     </TextBlock.Style>
+    </TextBlock>
+   </StackPanel>
+   <ListBox x:Name="Stocks" Background="Transparent" Foreground="White" BorderThickness="0"
+            AutomationProperties.Name="관심종목 카드" HorizontalContentAlignment="Left" ItemTemplate="{StaticResource QuoteCard}"
+            ScrollViewer.CanContentScroll="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Hidden"
+            PreviewMouseLeftButtonDown="StockPress" PreviewMouseMove="StockMove" PreviewMouseLeftButtonUp="StockRelease" MouseLeave="StockLeave"
+            PreviewKeyDown="StockKeyDown">
+    <ListBox.ItemContainerStyle>
+     <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+      <Setter Property="AutomationProperties.Name" Value="{Binding Label}"/>
+     </Style>
+    </ListBox.ItemContainerStyle>
+   </ListBox>
+  </DockPanel>
+ </Border>
+ <Grid x:Name="BarResizeHandles" Visibility="Collapsed">
+  <Thumb x:Name="BarResizeTop" Style="{StaticResource BarResizeHandle}" Width="50" Height="10" HorizontalAlignment="Center" VerticalAlignment="Top" Cursor="SizeNS" Tag="Top" ToolTip="끌어서 시세바 높이 조절" AutomationProperties.Name="시세바 높이 조절"
+         DragStarted="BarResizeStarted" DragDelta="BarResizeDelta" DragCompleted="BarResizeCompleted"/>
+  <Thumb x:Name="BarResizeLeft" Style="{StaticResource BarResizeHandle}" Width="10" Height="38" HorizontalAlignment="Left" VerticalAlignment="Center" Cursor="SizeWE" Tag="Left" ToolTip="끌어서 시세바 너비 조절" AutomationProperties.Name="시세바 왼쪽 너비 조절"
+         DragStarted="BarResizeStarted" DragDelta="BarResizeDelta" DragCompleted="BarResizeCompleted"/>
+  <Thumb x:Name="BarResizeRight" Style="{StaticResource BarResizeHandle}" Width="10" Height="38" HorizontalAlignment="Right" VerticalAlignment="Center" Cursor="SizeWE" Tag="Right" ToolTip="끌어서 시세바 너비 조절" AutomationProperties.Name="시세바 오른쪽 너비 조절"
+         DragStarted="BarResizeStarted" DragDelta="BarResizeDelta" DragCompleted="BarResizeCompleted"/>
+ </Grid>
+ </Grid>
+</Window>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="chart.css">
+  <script src="lightweight-charts.js" defer></script>
+  <script src="chart.js" defer></script>
+  <title>StockWidget 가격 차트</title>
+</head>
+<body>
+  <div class="readout">
+    <div id="ohlc" aria-live="polite">선택 봉 · —</div>
+    <div id="levels" aria-label="차트 가격선"></div>
+    <div id="studies"></div>
+  </div>
+  <div id="chart" tabindex="0" role="region" aria-label="가격과 거래량 차트. 좌우 방향키 탐색, 더하기와 빼기 확대 축소, 홈 키 최신 복귀"></div>
+</body>
+</html>
